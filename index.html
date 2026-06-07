@@ -1,0 +1,1273 @@
+```html
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraGroom Barbershop & Lounge - Pengalaman Dandanan Premium Lelaki</title>
+    <!-- Tailwind CSS untuk Reka Bentuk Moden & Responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fdfbeb',
+                            100: '#fbf5c7',
+                            200: '#f7eb91',
+                            300: '#f1d850',
+                            400: '#eabf21',
+                            500: '#d49e13', // Emas Utama
+                            600: '#b77d0e',
+                            700: '#915a0f',
+                            800: '#764811',
+                            900: '#643c13',
+                        },
+                        obsidian: {
+                            50: '#f6f6f6',
+                            900: '#141414', // Hitam Elegan
+                            950: '#0a0a0a', // Hitam Gelap Latar Belakang
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Animasi Khas untuk Aura Premium */
+        @keyframes goldGlow {
+            0%, 100% { text-shadow: 0 0 4px rgba(212, 158, 19, 0.4); }
+            50% { text-shadow: 0 0 16px rgba(212, 158, 19, 0.8); }
+        }
+        .animate-gold-glow {
+            animation: goldGlow 3s infinite;
+        }
+        .premium-border {
+            position: relative;
+        }
+        .premium-border::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: #d49e13;
+            transition: width 0.3s ease;
+        }
+        .premium-border:hover::after {
+            width: 100px;
+        }
+        /* Custom Scrollbar untuk Chatbox */
+        .chat-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #d49e13;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-obsidian-950 text-stone-100 font-sans antialiased overflow-x-hidden">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-obsidian-950/90 backdrop-blur-md border-b border-stone-800 transition-all duration-300" id="main-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#hero" class="flex items-center gap-2">
+                        <span class="text-2xl font-serif font-bold tracking-wider text-gold-500 animate-gold-glow">
+                            AURAGROOM
+                        </span>
+                        <span class="text-xs tracking-widest text-stone-400 uppercase hidden sm:inline border-l border-stone-700 pl-2">
+                            Barbershop
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8 text-sm font-medium tracking-wide uppercase">
+                    <a href="#kelebihan" class="text-stone-300 hover:text-gold-500 transition duration-150">Kelebihan</a>
+                    <a href="#perkhidmatan" class="text-stone-300 hover:text-gold-500 transition duration-150">Perkhidmatan</a>
+                    <a href="#testimoni" class="text-stone-300 hover:text-gold-500 transition duration-150">Testimoni</a>
+                    <a href="#galeri" class="text-stone-300 hover:text-gold-500 transition duration-150">Galeri</a>
+                    <a href="#faq" class="text-stone-300 hover:text-gold-500 transition duration-150">FAQ</a>
+                </nav>
+
+                <!-- Call To Action Button (Desktop) -->
+                <div class="hidden md:block">
+                    <a href="#tempah" class="inline-flex items-center justify-center px-6 py-2.5 border border-gold-500 text-sm font-semibold text-gold-500 rounded-md hover:bg-gold-500 hover:text-obsidian-950 transition-all duration-300 transform hover:-translate-y-0.5">
+                        <i class="fa-regular fa-calendar-check mr-2"></i> Tempah Slot
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex md:hidden">
+                    <button id="mobile-menu-btn" type="button" class="text-stone-300 hover:text-gold-500 focus:outline-none" aria-label="Menu Utama">
+                        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div class="hidden md:hidden bg-obsidian-900 border-b border-stone-800" id="mobile-menu">
+            <div class="px-4 pt-2 pb-6 space-y-4 text-center">
+                <a href="#kelebihan" class="block text-base font-medium text-stone-300 hover:text-gold-500 py-2">Kelebihan</a>
+                <a href="#perkhidmatan" class="block text-base font-medium text-stone-300 hover:text-gold-500 py-2">Perkhidmatan</a>
+                <a href="#testimoni" class="block text-base font-medium text-stone-300 hover:text-gold-500 py-2">Testimoni</a>
+                <a href="#galeri" class="block text-base font-medium text-stone-300 hover:text-gold-500 py-2">Galeri</a>
+                <a href="#faq" class="block text-base font-medium text-stone-300 hover:text-gold-500 py-2">FAQ</a>
+                <a href="#tempah" class="block w-full text-center py-3 bg-gold-500 text-obsidian-950 font-bold rounded-md hover:bg-gold-600 transition">
+                    <i class="fa-regular fa-calendar-check mr-2"></i> Tempah Slot Sekarang
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center bg-cover bg-center pt-20" style="background-image: linear-gradient(rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.95)), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=1920');">
+        <!-- Floating Elements / Badges -->
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent"></div>
+        
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10 py-12">
+            <!-- Badge Promo Premium -->
+            <div class="inline-flex items-center gap-2 bg-gold-500/10 border border-gold-500/30 px-4 py-1.5 rounded-full text-gold-400 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-8 animate-pulse">
+                <i class="fa-solid fa-crown"></i> Barbershop #1 Pilihan Lelaki Maskulin di Lembah Klang
+            </div>
+            
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-serif font-bold text-stone-100 tracking-tight leading-none mb-6">
+                Bukan Sekadar Guntingan, <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-500 to-gold-600">
+                    Satu Transformasi Karakter.
+                </span>
+            </h1>
+            
+            <p class="text-lg sm:text-xl text-stone-300 max-w-3xl mx-auto mb-10 leading-relaxed font-light">
+                Alami sentuhan dandan eksklusif oleh para <span class="text-gold-400 font-semibold">Master Barber</span> terlatih. Di AuraGroom, kami menggabungkan ketelitian klasik dengan gaya moden dalam suasana santai bertaraf 5-bintang.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#tempah" class="w-full sm:w-auto px-8 py-4 bg-gold-500 text-obsidian-950 font-bold rounded-md hover:bg-gold-600 transition-all duration-300 shadow-lg shadow-gold-500/20 hover:shadow-gold-600/40 transform hover:-translate-y-1 text-center tracking-wider uppercase text-sm">
+                    Slot Terhad - Tempah Sekarang
+                </a>
+                <a href="#perkhidmatan" class="w-full sm:w-auto px-8 py-4 bg-stone-900/80 border border-stone-700 text-stone-200 font-semibold rounded-md hover:bg-stone-800 transition text-center text-sm uppercase tracking-wider">
+                    Lihat Menu & Harga
+                </a>
+            </div>
+
+            <!-- Social Proof Summary -->
+            <div class="mt-16 pt-12 border-t border-stone-800/60 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto text-left">
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl font-bold text-gold-500 font-serif">15k+</span>
+                    <span class="text-xs text-stone-400 leading-tight">Pelanggan Puas Hati</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl font-bold text-gold-500 font-serif">10+</span>
+                    <span class="text-xs text-stone-400 leading-tight">Master Barber Professional</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl font-bold text-gold-500 font-serif">4.9★</span>
+                    <span class="text-xs text-stone-400 leading-tight">Ulasan Google Maps</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl font-bold text-gold-500 font-serif">3</span>
+                    <span class="text-xs text-stone-400 leading-tight">Cawangan Premium</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUE PROPOSITION (KELEBIHAN) -->
+    <section id="kelebihan" class="py-24 bg-obsidian-900 border-y border-stone-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-base text-gold-500 font-semibold tracking-widest uppercase mb-2">Mengapa Memilih Kami?</h2>
+                <h3 class="text-3xl sm:text-4xl font-serif font-bold text-stone-100 mb-4 premium-border pb-4 inline-block">
+                    Standard Emas Dandanan Lelaki
+                </h3>
+                <p class="text-stone-400">
+                    Kami tidak mengambil mudah tentang rambut anda. Setiap helaian adalah karya seni yang kami hargai dengan teliti.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Point 1 -->
+                <div class="bg-obsidian-950 border border-stone-800/80 p-8 rounded-lg hover:border-gold-500/50 transition-all duration-300 group">
+                    <div class="w-12 h-12 bg-gold-500/10 text-gold-500 rounded-lg flex items-center justify-center text-xl mb-6 group-hover:bg-gold-500 group-hover:text-obsidian-950 transition-all duration-300">
+                        <i class="fa-solid fa-scissors"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-stone-100 mb-3 group-hover:text-gold-500 transition">Tukang Gunting Pakar</h4>
+                    <p class="text-stone-400 text-sm leading-relaxed">
+                        Semua barber kami mempunyai lesen profesional dan berpengalaman lebih 5 tahun dalam mengendalikan pelbagai jenis struktur rambut.
+                    </p>
+                </div>
+
+                <!-- Point 2 -->
+                <div class="bg-obsidian-950 border border-stone-800/80 p-8 rounded-lg hover:border-gold-500/50 transition-all duration-300 group">
+                    <div class="w-12 h-12 bg-gold-500/10 text-gold-500 rounded-lg flex items-center justify-center text-xl mb-6 group-hover:bg-gold-500 group-hover:text-obsidian-950 transition-all duration-300">
+                        <i class="fa-solid fa-couch"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-stone-100 mb-3 group-hover:text-gold-500 transition">Lounge Premium Selesa</h4>
+                    <p class="text-stone-400 text-sm leading-relaxed">
+                        Nikmati ruang menunggu yang luas, kerusi barber ergonomik berkulit penuh, serta minuman percuma (kopi espresso atau soda) untuk setiap sesi.
+                    </p>
+                </div>
+
+                <!-- Point 3 -->
+                <div class="bg-obsidian-950 border border-stone-800/80 p-8 rounded-lg hover:border-gold-500/50 transition-all duration-300 group">
+                    <div class="w-12 h-12 bg-gold-500/10 text-gold-500 rounded-lg flex items-center justify-center text-xl mb-6 group-hover:bg-gold-500 group-hover:text-obsidian-950 transition-all duration-300">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-stone-100 mb-3 group-hover:text-gold-500 transition">Produk Organik Premium</h4>
+                    <p class="text-stone-400 text-sm leading-relaxed">
+                        Kami hanya menggunakan pomade gred premium, minyak janggut organik, dan produk penjagaan kulit kepala tanpa alkohol sensitif.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES & PRICING -->
+    <section id="perkhidmatan" class="py-24 bg-obsidian-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-base text-gold-500 font-semibold tracking-widest uppercase mb-2">Pakej & Harga</h2>
+                <h3 class="text-3xl sm:text-4xl font-serif font-bold text-stone-100 mb-4 premium-border pb-4 inline-block">
+                    Perkhidmatan Ditawarkan
+                </h3>
+                <p class="text-stone-400">
+                    Transparensi adalah keutamaan kami. Tiada kos tersembunyi, hanya kepuasan mutlak.
+                </p>
+            </div>
+
+            <!-- Service Category Filters -->
+            <div class="flex justify-center gap-4 mb-12 flex-wrap">
+                <button onclick="filterServices('all')" class="service-tab-btn px-6 py-2 rounded-full border border-gold-500 bg-gold-500 text-obsidian-950 font-semibold text-sm transition">Semua</button>
+                <button onclick="filterServices('hair')" class="service-tab-btn px-6 py-2 rounded-full border border-stone-800 hover:border-gold-500 text-stone-300 hover:text-gold-500 font-semibold text-sm transition">Guntingan Rambut</button>
+                <button onclick="filterServices('beard')" class="service-tab-btn px-6 py-2 rounded-full border border-stone-800 hover:border-gold-500 text-stone-300 hover:text-gold-500 font-semibold text-sm transition">Janggut & Cukuran</button>
+                <button onclick="filterServices('treatment')" class="service-tab-btn px-6 py-2 rounded-full border border-stone-800 hover:border-gold-500 text-stone-300 hover:text-gold-500 font-semibold text-sm transition">Rawatan & Terapi</button>
+            </div>
+
+            <!-- Service Menu List -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" id="services-grid">
+                
+                <!-- Service 1 -->
+                <div class="service-card bg-obsidian-900 border border-stone-800/50 p-6 rounded-lg flex justify-between items-start gap-4 transition duration-300 hover:border-stone-700" data-category="hair">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg font-bold text-stone-100">Guntingan Klasik (Classic Haircut)</span>
+                            <span class="px-2 py-0.5 bg-stone-800 text-stone-400 text-xs rounded uppercase font-medium">Popular</span>
+                        </div>
+                        <p class="text-stone-400 text-sm mt-2">Guntingan mengikut struktur wajah, disusuli cucian premium dan penggayaan akhir menggunakan pomade organik.</p>
+                        <span class="text-xs text-gold-500/80 mt-1 block"><i class="fa-regular fa-clock mr-1"></i> Estimasi masa: 30 minit</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-2xl font-serif font-bold text-gold-500">RM35</span>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-obsidian-900 border border-stone-800/50 p-6 rounded-lg flex justify-between items-start gap-4 transition duration-300 hover:border-stone-700" data-category="beard">
+                    <div class="flex-1">
+                        <span class="text-lg font-bold text-stone-100">Cukuran Diraja (The Royal Shave)</span>
+                        <p class="text-stone-400 text-sm mt-2">Cukuran tradisional menggunakan pisau cukur lurus (straight razor), balutan tuala suam wangi, minyak pra-cukur, dan losyen selepas cukur.</p>
+                        <span class="text-xs text-gold-500/80 mt-1 block"><i class="fa-regular fa-clock mr-1"></i> Estimasi masa: 25 minit</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-2xl font-serif font-bold text-gold-500">RM25</span>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-obsidian-900 border border-stone-800/50 p-6 rounded-lg flex justify-between items-start gap-4 transition duration-300 hover:border-stone-700" data-category="treatment">
+                    <div class="flex-1">
+                        <span class="text-lg font-bold text-stone-100">Terapi Kulit Kepala & Urutan</span>
+                        <p class="text-stone-400 text-sm mt-2">Suntikan nutrien kulit kepala bagi mengatasi kelemumur dan keguguran rambut, disudahi dengan urutan leher & bahu yang melegakan.</p>
+                        <span class="text-xs text-gold-500/80 mt-1 block"><i class="fa-regular fa-clock mr-1"></i> Estimasi masa: 40 minit</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-2xl font-serif font-bold text-gold-500">RM45</span>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card bg-obsidian-900 border border-stone-800/50 p-6 rounded-lg flex justify-between items-start gap-4 transition duration-300 hover:border-stone-700" data-category="hair">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg font-bold text-stone-100">Pakej Aura Signature (Kombinasi Emas)</span>
+                            <span class="px-2 py-0.5 bg-gold-500/20 text-gold-400 text-xs rounded uppercase font-semibold">Premium</span>
+                        </div>
+                        <p class="text-stone-400 text-sm mt-2">Pakej penuh termasuk Guntingan Klasik, Cukuran Diraja, Tuala Panas Aroma, Cuci & Urut Kepala, serta sapuan Hair Tonic.</p>
+                        <span class="text-xs text-gold-500/80 mt-1 block"><i class="fa-regular fa-clock mr-1"></i> Estimasi masa: 60 minit</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-2xl font-serif font-bold text-gold-500">RM75</span>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card bg-obsidian-900 border border-stone-800/50 p-6 rounded-lg flex justify-between items-start gap-4 transition duration-300 hover:border-stone-700" data-category="hair">
+                    <div class="flex-1">
+                        <span class="text-lg font-bold text-stone-100">Guntingan Kanak-kanak / Pelajar</span>
+                        <p class="text-stone-400 text-sm mt-2">Perkhidmatan mesra untuk golongan muda berumur di bawah 17 tahun bagi penampilan yang kemas dan berkeyakinan.</p>
+                        <span class="text-xs text-gold-500/80 mt-1 block"><i class="fa-regular fa-clock mr-1"></i> Estimasi masa: 20 minit</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-2xl font-serif font-bold text-gold-500">RM25</span>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card bg-obsidian-900 border border-stone-800/50 p-6 rounded-lg flex justify-between items-start gap-4 transition duration-300 hover:border-stone-700" data-category="treatment">
+                    <div class="flex-1">
+                        <span class="text-lg font-bold text-stone-100">Pewarnaan Rambut Maskulin</span>
+                        <p class="text-stone-400 text-sm mt-2">Pewarnaan rambut penuh atau 'highlight' menggunakan pewarna berasaskan keratin yang memelihara kesihatan struktur rambut.</p>
+                        <span class="text-xs text-gold-500/80 mt-1 block"><i class="fa-regular fa-clock mr-1"></i> Estimasi masa: 75 minit</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-2xl font-serif font-bold text-gold-500">RM80</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMO SECTION -->
+    <section class="py-16 bg-gradient-to-r from-stone-900 via-obsidian-950 to-stone-900 border-y border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-xl sm:text-2xl font-serif font-semibold text-stone-200 mb-2">Tawaran Ahli Baru</h3>
+            <p class="text-2xl sm:text-4xl font-bold text-gold-500 mb-6">Diskaun 15% Untuk Sesi Guntingan Pertama Anda!</p>
+            <p class="text-stone-400 max-w-2xl mx-auto mb-8 text-sm sm:text-base">
+                Daftar janji temu anda hari ini secara atas talian. Harga akan dipotong secara automatik semasa pengesahan pembayaran di kaunter kami.
+            </p>
+            <a href="#tempah" class="inline-block px-8 py-4 bg-gold-500 text-obsidian-950 font-bold rounded-md hover:bg-gold-600 transition tracking-wider uppercase text-sm">
+                Tuntut Diskaun & Tempah Sekarang
+            </a>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimoni" class="py-24 bg-obsidian-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-base text-gold-500 font-semibold tracking-widest uppercase mb-2">Maklum Balas</h2>
+                <h3 class="text-3xl sm:text-4xl font-serif font-bold text-stone-100 mb-4 premium-border pb-4 inline-block">
+                    Apa Kata Pelanggan Kami
+                </h3>
+                <p class="text-stone-400">
+                    Saksikan pengalaman autentik daripada mereka yang telah melangkah masuk ke AuraGroom.
+                </p>
+            </div>
+
+            <!-- Testimonial Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-obsidian-900 border border-stone-800 p-8 rounded-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-gold-500 gap-1 mb-4 text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-stone-300 text-sm italic leading-relaxed mb-6">
+                            "Sangat mengagumkan! Saya mengambil pakej Aura Signature. Layanan mereka betul-betul bertaraf hotel 5-bintang. Tuala panas sangat menenangkan minda dan guntingan rambut kemas seperti yang saya mahukan."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-4 border-t border-stone-800">
+                        <div class="w-10 h-10 rounded-full bg-stone-700 flex items-center justify-center font-bold text-gold-500">
+                            AH
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-stone-200 text-sm">Amirul Hakim</h4>
+                            <span class="text-xs text-stone-500">Pelanggan Setia (2 Tahun)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-obsidian-900 border border-stone-800 p-8 rounded-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-gold-500 gap-1 mb-4 text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-stone-300 text-sm italic leading-relaxed mb-6">
+                            "Sebelum ini susah betul nak cari barber yang pandai handle rambut keriting. Tapi di AuraGroom, barbernya sangat profesional, siap bagi nasihat penjagaan rambut lagi. Suasana kedai pun eksklusif dan selesa."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-4 border-t border-stone-800">
+                        <div class="w-10 h-10 rounded-full bg-stone-700 flex items-center justify-center font-bold text-gold-500">
+                            KF
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-stone-200 text-sm">Khairul Fikri</h4>
+                            <span class="text-xs text-stone-500">Pengarah Kreatif</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-obsidian-900 border border-stone-800 p-8 rounded-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-gold-500 gap-1 mb-4 text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-stone-300 text-sm italic leading-relaxed mb-6">
+                            "Suka sangat dengan sistem tempahan dalam talian mereka. Cepat dan tiada lagi isu menunggu lama di kedai. Guntingan cukuran janggut pun sangat teliti dan tidak menyakitkan langsung."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-4 border-t border-stone-800">
+                        <div class="w-10 h-10 rounded-full bg-stone-700 flex items-center justify-center font-bold text-gold-500">
+                            Z
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-stone-200 text-sm">Zulkifli</h4>
+                            <span class="text-xs text-stone-500">Usahawan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="galeri" class="py-24 bg-obsidian-900 border-y border-stone-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-base text-gold-500 font-semibold tracking-widest uppercase mb-2">Suasana & Hasil Kerja</h2>
+                <h3 class="text-3xl sm:text-4xl font-serif font-bold text-stone-100 mb-4 premium-border pb-4 inline-block">
+                    Galeri AuraGroom
+                </h3>
+                <p class="text-stone-400">
+                    Kekemasan hasil kerja tangan kami dan keselesaan ruang lounge yang disediakan khas untuk anda.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="relative overflow-hidden group rounded-lg h-64">
+                    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&q=80&w=600" alt="Guntingan Rambut Premium" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                        <span class="text-gold-500 font-semibold text-sm tracking-wider uppercase">Gaya Guntingan Klasik</span>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden group rounded-lg h-64">
+                    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&q=80&w=600" alt="Cukuran Janggut Profesional" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                        <span class="text-gold-500 font-semibold text-sm tracking-wider uppercase">Cukuran Diraja</span>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden group rounded-lg h-64">
+                    <img src="https://images.unsplash.com/photo-1605497746444-ac9da58d440a?auto=format&fit=crop&q=80&w=600" alt="Alatan Dandanan Barber" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                        <span class="text-gold-500 font-semibold text-sm tracking-wider uppercase">Peralatan Steril Premium</span>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden group rounded-lg h-64">
+                    <img src="https://images.unsplash.com/photo-1517832606589-7a598b3895c6?auto=format&fit=crop&q=80&w=600" alt="Sisi Dalaman Kedai Barber" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                        <span class="text-gold-500 font-semibold text-sm tracking-wider uppercase">Suasana Lounge</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE BOOKING & LEAD GENERATION SECTION -->
+    <section id="tempah" class="py-24 bg-obsidian-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Info Tempahan (Left) -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <h2 class="text-base text-gold-500 font-semibold tracking-widest uppercase mb-2">Tempah Temu Janji</h2>
+                        <h3 class="text-3xl sm:text-4xl font-serif font-bold text-stone-100 mb-4">
+                            Dapatkan Karakter Baru Anda Sekarang
+                        </h3>
+                        <p class="text-stone-400 text-sm sm:text-base leading-relaxed">
+                            Proses tempahan yang mengambil masa kurang dari 2 minit. Pilih perkhidmatan, pilih tarikh, dan biarkan kami selesaikan selebihnya.
+                        </p>
+                    </div>
+
+                    <!-- Hubungi & Lokasi -->
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-stone-900 border border-stone-800 text-gold-500 rounded-md flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-200 text-sm">Lokasi Kami</h4>
+                                <p class="text-xs sm:text-sm text-stone-400">No. 15-G, Jalan Telawi 3, Bangsar Baru, 59100 Kuala Lumpur.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-stone-900 border border-stone-800 text-gold-500 rounded-md flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-200 text-sm">Waktu Operasi</h4>
+                                <p class="text-xs sm:text-sm text-stone-400">Selasa - Ahad: 10:00 AM - 9:00 PM <br> <span class="text-red-400">(Pintu Tutup Setiap Isnin)</span></p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-stone-900 border border-stone-800 text-gold-500 rounded-md flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-200 text-sm">Talian Hotline</h4>
+                                <p class="text-xs sm:text-sm text-stone-400">+603-2284 9000 / +6012-345 6789</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Tempahan Pintar (Right) -->
+                <div class="lg:col-span-7 bg-obsidian-900 border border-stone-800 p-6 sm:p-10 rounded-xl relative">
+                    <div class="absolute -top-4 -right-4 bg-gold-500 text-obsidian-950 font-bold text-xs uppercase px-4 py-1.5 rounded-full shadow-lg shadow-gold-500/10">
+                        Diskaun 15% Aktif
+                    </div>
+
+                    <h4 class="text-xl font-bold text-stone-100 mb-6 flex items-center gap-2">
+                        <i class="fa-regular fa-calendar-plus text-gold-500"></i> Borang Tempahan Atas Talian
+                    </h4>
+
+                    <!-- Dynamic Pricing and Summary Box (JS Controlled) -->
+                    <div class="mb-6 p-4 bg-stone-950 border border-stone-800 rounded-lg">
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-stone-400">Perkhidmatan Terpilih:</span>
+                            <span class="text-stone-200 font-semibold" id="summary-service-name">Sila pilih perkhidmatan...</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm mt-2 pt-2 border-t border-stone-900">
+                            <span class="text-stone-400">Harga Asal:</span>
+                            <span class="text-stone-300 font-medium" id="summary-original-price">RM0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm mt-1 text-emerald-400">
+                            <span>Diskaun Ahli Baru (15%):</span>
+                            <span id="summary-discount">-RM0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center text-base mt-2 pt-2 border-t border-stone-800 font-bold">
+                            <span class="text-gold-500">Jumlah Anggaran:</span>
+                            <span class="text-gold-500" id="summary-total-price">RM0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Main Booking Form -->
+                    <form id="booking-form" class="space-y-4" onsubmit="handleBooking(event)">
+                        <!-- Nama & Telefon -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-xs font-semibold uppercase text-stone-400 mb-1.5">Nama Penuh <span class="text-red-500">*</span></label>
+                                <input type="text" id="name" required class="w-full bg-stone-950 border border-stone-800 rounded px-4 py-3 text-stone-100 focus:outline-none focus:border-gold-500 transition text-sm" placeholder="cth: Ahmad Fahmi">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-xs font-semibold uppercase text-stone-400 mb-1.5">Nombor Telefon <span class="text-red-500">*</span></label>
+                                <input type="tel" id="phone" required class="w-full bg-stone-950 border border-stone-800 rounded px-4 py-3 text-stone-100 focus:outline-none focus:border-gold-500 transition text-sm" placeholder="cth: 0123456789">
+                            </div>
+                        </div>
+
+                        <!-- Pilihan Perkhidmatan -->
+                        <div>
+                            <label for="service-select" class="block text-xs font-semibold uppercase text-stone-400 mb-1.5">Pilih Perkhidmatan <span class="text-red-500">*</span></label>
+                            <select id="service-select" required onchange="updateBookingSummary()" class="w-full bg-stone-950 border border-stone-800 rounded px-4 py-3 text-stone-100 focus:outline-none focus:border-gold-500 transition text-sm">
+                                <option value="" disabled selected>-- Pilih Perkhidmatan Anda --</option>
+                                <option value="35" data-name="Guntingan Klasik">Guntingan Klasik - RM35</option>
+                                <option value="25" data-name="Cukuran Diraja">Cukuran Diraja - RM25</option>
+                                <option value="45" data-name="Terapi Kulit Kepala">Terapi Kulit Kepala & Urut - RM45</option>
+                                <option value="75" data-name="Pakej Aura Signature">Pakej Aura Signature - RM75</option>
+                                <option value="25" data-name="Guntingan Kanak-kanak">Guntingan Kanak-kanak / Pelajar - RM25</option>
+                                <option value="80" data-name="Pewarnaan Rambut">Pewarnaan Rambut Maskulin - RM80</option>
+                            </select>
+                        </div>
+
+                        <!-- Barber & Tarikh / Masa -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="barber-select" class="block text-xs font-semibold uppercase text-stone-400 mb-1.5">Pilih Barber <span class="text-stone-500">(Opsional)</span></label>
+                                <select id="barber-select" class="w-full bg-stone-950 border border-stone-800 rounded px-4 py-3 text-stone-100 focus:outline-none focus:border-gold-500 transition text-sm">
+                                    <option value="Sesiapa Sahaja">Sesiapa Sahaja (Syor Cepat)</option>
+                                    <option value="Barber Joe">Master Barber Joe (Pakar Klasik)</option>
+                                    <option value="Barber Ryan">Barber Ryan (Pakar Moden & Fade)</option>
+                                    <option value="Barber Adi">Barber Adi (Pakar Pewarnaan)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="date-select" class="block text-xs font-semibold uppercase text-stone-400 mb-1.5">Tarikh Temu Janji <span class="text-red-500">*</span></label>
+                                <input type="date" id="date-select" required class="w-full bg-stone-950 border border-stone-800 rounded px-4 py-3 text-stone-100 focus:outline-none focus:border-gold-500 transition text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Pilih Slot Masa -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-stone-400 mb-2">Slot Masa Tersedia <span class="text-red-500">*</span></label>
+                            <div class="grid grid-cols-3 sm:grid-cols-4 gap-2" id="time-slots-container">
+                                <!-- JS akan memuatkan slot waktu di sini secara dinamik -->
+                            </div>
+                            <input type="hidden" id="selected-time" required>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="pt-4">
+                            <button type="submit" class="w-full py-4 bg-gold-500 text-obsidian-950 font-bold rounded hover:bg-gold-600 transition tracking-wider uppercase text-sm shadow-md shadow-gold-500/10">
+                                Sahkan & Hantar Tempahan
+                            </button>
+                            <span class="text-xs text-stone-500 text-center block mt-3">
+                                <i class="fa-solid fa-lock mr-1"></i> Data peribadi anda dijamin 100% selamat bersama kami.
+                            </span>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="py-24 bg-obsidian-900 border-t border-stone-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-base text-gold-500 font-semibold tracking-widest uppercase mb-2">Pertanyaan</h2>
+                <h3 class="text-3xl sm:text-4xl font-serif font-bold text-stone-100 mb-4 premium-border pb-4 inline-block">
+                    Soalan Lazim (FAQ)
+                </h3>
+                <p class="text-stone-400">
+                    Ada soalan? Kami sedia memberikan jawapan pantas bagi memudahkan lawatan anda.
+                </p>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <div class="space-y-4">
+                
+                <!-- FAQ 1 -->
+                <div class="bg-obsidian-950 border border-stone-800 rounded-lg overflow-hidden transition-all duration-300">
+                    <button onclick="toggleFaq(1)" class="w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                        <span class="font-semibold text-stone-200 hover:text-gold-500 transition text-sm sm:text-base">Adakah saya perlu membuat tempahan awal sebelum datang?</span>
+                        <span class="text-gold-500 ml-4"><i class="fa-solid fa-plus transition-transform duration-300" id="faq-icon-1"></i></span>
+                    </button>
+                    <div class="hidden px-6 pb-6 text-stone-400 text-sm leading-relaxed" id="faq-answer-1">
+                        Ya, kami sangat menggalakkan tempahan dalam talian untuk menjamin slot anda dan mengelakkan masa menunggu yang lama. Namun, kami masih menerima pelanggan 'walk-in' sekiranya terdapat kekosongan slot pada waktu tersebut.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="bg-obsidian-950 border border-stone-800 rounded-lg overflow-hidden transition-all duration-300">
+                    <button onclick="toggleFaq(2)" class="w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                        <span class="font-semibold text-stone-200 hover:text-gold-500 transition text-sm sm:text-base">Apakah kaedah pembayaran yang diterima di sini?</span>
+                        <span class="text-gold-500 ml-4"><i class="fa-solid fa-plus transition-transform duration-300" id="faq-icon-2"></i></span>
+                    </button>
+                    <div class="hidden px-6 pb-6 text-stone-400 text-sm leading-relaxed" id="faq-answer-2">
+                        Kami menerima pelbagai kaedah pembayaran termasuk Wang Tunai, Kad Kredit/Debit, DuitNow QR, serta aplikasi e-Wallet utama seperti Touch 'n Go, GrabPay dan Boost.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-obsidian-950 border border-stone-800 rounded-lg overflow-hidden transition-all duration-300">
+                    <button onclick="toggleFaq(3)" class="w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                        <span class="font-semibold text-stone-200 hover:text-gold-500 transition text-sm sm:text-base">Bolehkah saya menukar atau membatalkan sesi temu janji saya?</span>
+                        <span class="text-gold-500 ml-4"><i class="fa-solid fa-plus transition-transform duration-300" id="faq-icon-3"></i></span>
+                    </button>
+                    <div class="hidden px-6 pb-6 text-stone-400 text-sm leading-relaxed" id="faq-answer-3">
+                        Sudah tentu boleh. Anda dibenarkan menukar atau membatalkan temu janji sekurang-kurangnya 2 jam sebelum waktu sesi bermula melalui pautan WhatsApp yang dihantar ke telefon anda atau terus menghubungi hotline kami.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="bg-obsidian-950 border border-stone-800 rounded-lg overflow-hidden transition-all duration-300">
+                    <button onclick="toggleFaq(4)" class="w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                        <span class="font-semibold text-stone-200 hover:text-gold-500 transition text-sm sm:text-base">Adakah produk penggayaan dan penjagaan rambut yang digunakan di sini halal?</span>
+                        <span class="text-gold-500 ml-4"><i class="fa-solid fa-plus transition-transform duration-300" id="faq-icon-4"></i></span>
+                    </button>
+                    <div class="hidden px-6 pb-6 text-stone-400 text-sm leading-relaxed" id="faq-answer-4">
+                        Ya. Semua produk rawatan, minyak janggut, serum, serta pomade yang kami gunakan diperbuat daripada bahan semula jadi, organik, berasaskan air (water-based), dan dijamin selamat serta mesra wuduk.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-obsidian-950 border-t border-stone-800 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <!-- Branding -->
+                <div class="space-y-4">
+                    <span class="text-2xl font-serif font-bold tracking-wider text-gold-500">AURAGROOM</span>
+                    <p class="text-stone-400 text-xs sm:text-sm leading-relaxed">
+                        Kami komited untuk memberikan perkhidmatan dandanan dan penataan gaya premium terbaik untuk setiap pelanggan yang mementingkan kekemasan maskulin.
+                    </p>
+                    <div class="flex gap-4 pt-2">
+                        <a href="#" class="w-9 h-9 rounded bg-stone-900 border border-stone-800 text-stone-400 hover:text-gold-500 hover:border-gold-500 flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-9 h-9 rounded bg-stone-900 border border-stone-800 text-stone-400 hover:text-gold-500 hover:border-gold-500 flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded bg-stone-900 border border-stone-800 text-stone-400 hover:text-gold-500 hover:border-gold-500 flex items-center justify-center transition"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Pautan Pantas -->
+                <div>
+                    <h4 class="text-stone-200 font-bold text-sm uppercase tracking-wider mb-4">Navigasi Utama</h4>
+                    <ul class="space-y-2 text-sm text-stone-400">
+                        <li><a href="#kelebihan" class="hover:text-gold-500 transition">Mengenai Kami</a></li>
+                        <li><a href="#perkhidmatan" class="hover:text-gold-500 transition">Menu & Harga</a></li>
+                        <li><a href="#testimoni" class="hover:text-gold-500 transition">Testimoni Pelanggan</a></li>
+                        <li><a href="#galeri" class="hover:text-gold-500 transition">Galeri Gambar</a></li>
+                    </ul>
+                </div>
+
+                <!-- Cawangan Kami -->
+                <div>
+                    <h4 class="text-stone-200 font-bold text-sm uppercase tracking-wider mb-4">Cawangan Premium</h4>
+                    <ul class="space-y-2 text-sm text-stone-400">
+                        <li><i class="fa-solid fa-map-marker-alt text-gold-500 mr-2"></i> Bangsar, Kuala Lumpur</li>
+                        <li><i class="fa-solid fa-map-marker-alt text-gold-500 mr-2"></i> TTDI, Petaling Jaya</li>
+                        <li><i class="fa-solid fa-map-marker-alt text-gold-500 mr-2"></i> USJ Heights, Subang Jaya</li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter / Lead Gen -->
+                <div>
+                    <h4 class="text-stone-200 font-bold text-sm uppercase tracking-wider mb-4">Buletin Ahli VIP</h4>
+                    <p class="text-xs text-stone-400 mb-4 leading-relaxed">
+                        Sertai senarai emel eksklusif kami untuk menerima info promosi bulanan dan tips penggayaan rambut terus ke peti masuk anda.
+                    </p>
+                    <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+                        <input type="email" required id="newsletter-email" class="bg-stone-900 border border-stone-800 rounded px-3 py-2 text-xs text-stone-200 focus:outline-none focus:border-gold-500 w-full" placeholder="Emel anda...">
+                        <button type="submit" class="bg-gold-500 hover:bg-gold-600 text-obsidian-950 font-bold px-4 py-2 rounded text-xs transition uppercase">Sertai</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="border-t border-stone-900 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+                <p>&copy; 2026 AuraGroom Barbershop & Lounge. Hak Cipta Terpelihara.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-gold-500 transition">Dasar Privasi</a>
+                    <span>&bull;</span>
+                    <a href="#" class="hover:text-gold-500 transition">Terma & Syarat</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION SYSTEM (Sleek custom popups - Dipindahkan ke atas untuk elak tindihan chatbox) -->
+    <div id="toast-container" class="fixed top-24 right-6 z-50 flex flex-col gap-3 pointer-events-none max-w-sm w-full px-4"></div>
+
+    <!-- MODAL CONFIRMATION (Popup Temu Janji Berjaya) -->
+    <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden">
+        <div class="bg-obsidian-900 border border-gold-500/30 p-8 rounded-xl max-w-md w-full text-center relative shadow-2xl">
+            <div class="w-16 h-16 bg-gold-500/10 text-gold-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h4 class="text-2xl font-serif font-bold text-stone-100 mb-2">Tempahan Berjaya Diterima!</h4>
+            <p class="text-stone-400 text-sm mb-6 leading-relaxed">
+                Terima kasih <span id="modal-client-name" class="font-semibold text-gold-400">Pelanggan</span>. Kami telah menghantar mesej pengesahan perincian temu janji ke telefon pintar anda.
+            </p>
+            <div class="bg-stone-950 p-4 rounded-lg text-left text-xs space-y-2 mb-6 border border-stone-800">
+                <div><span class="text-stone-500">Barber:</span> <span id="modal-barber" class="text-stone-300 font-medium">Sesiapa</span></div>
+                <div><span class="text-stone-500">Tarikh:</span> <span id="modal-date" class="text-stone-300 font-medium">Tarikh</span></div>
+                <div><span class="text-stone-500">Waktu:</span> <span id="modal-time" class="text-stone-300 font-medium">Masa</span></div>
+                <div><span class="text-stone-500">Jumlah Bayaran (Di Kaunter):</span> <span id="modal-price" class="text-gold-500 font-bold">RM0.00</span></div>
+            </div>
+            <button onclick="closeModal()" class="w-full py-3 bg-gold-500 text-obsidian-950 font-bold rounded hover:bg-gold-600 transition tracking-wider uppercase text-xs">
+                Selesai & Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE CHATBOX COMPONENT (BELLA PERSONA) - DIPINDAHKAN KE KIRI (LEFT) UNTUK MENGELAKKAN TINDIHAN DENGAN CHATBOX PLATFORM -->
+    <!-- Floating Chat Toggle Button (Left Positioned) -->
+    <button id="chat-toggle-btn" onclick="toggleChat()" class="fixed bottom-6 left-6 z-40 w-16 h-16 bg-gold-500 hover:bg-gold-600 text-obsidian-950 rounded-full flex items-center justify-center shadow-lg shadow-gold-500/30 hover:shadow-gold-600/50 transform hover:-translate-y-1 transition-all duration-300">
+        <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-bounce">1</span>
+        <i class="fa-solid fa-comments text-2xl"></i>
+    </button>
+
+    <!-- Chat Box Window (Left Positioned) -->
+    <div id="chatbox-window" class="fixed bottom-24 left-6 w-96 max-w-[calc(100vw-3rem)] h-[500px] bg-obsidian-900 border border-gold-500/30 rounded-2xl shadow-2xl flex flex-col z-50 hidden transition-all duration-300 overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-gold-600 to-gold-500 p-4 flex justify-between items-center text-obsidian-950">
+            <div class="flex items-center gap-3">
+                <div class="relative">
+                    <div class="w-10 h-10 rounded-full bg-stone-900 flex items-center justify-center text-xl shadow-inner">
+                        👩‍🦰
+                    </div>
+                    <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-obsidian-900 rounded-full"></span>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm tracking-wide">Bella ✨</h4>
+                    <p class="text-[10px] text-obsidian-950/80 font-bold uppercase tracking-wider">Style Advisor AuraGroom</p>
+                </div>
+            </div>
+            <button onclick="toggleChat()" class="text-obsidian-950 hover:text-white transition p-1.5 rounded-full hover:bg-black/10">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Messages Area -->
+        <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4 bg-stone-950 chat-scroll">
+            <!-- Messages will be dynamically loaded here -->
+        </div>
+
+        <!-- Quick Replies Panel -->
+        <div id="chat-quick-replies" class="p-3 bg-stone-900 border-t border-stone-800 flex flex-wrap gap-2">
+            <!-- Quick reply options injected via JS -->
+        </div>
+
+        <!-- Text Input Area -->
+        <form onsubmit="sendChatMessage(event)" class="p-3 bg-obsidian-900 border-t border-stone-800 flex gap-2">
+            <input type="text" id="chat-input" class="w-full bg-stone-950 border border-stone-800 rounded px-3 py-2 text-xs text-stone-200 focus:outline-none focus:border-gold-500" placeholder="Tanya Bella tentang gaya rambut idaman...">
+            <button type="submit" class="bg-gold-500 hover:bg-gold-600 text-obsidian-950 font-bold px-4 py-2 rounded text-xs transition">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Set Tarikh Minimum Untuk Tempahan (Hari Ini)
+        const dateInput = document.getElementById('date-select');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+        dateInput.value = today;
+
+        // Slot Waktu Tersedia (Dinamik)
+        const availableSlots = [
+            "10:00 AM", "11:00 AM", "12:00 PM", "01:00 PM", 
+            "02:30 PM", "03:30 PM", "04:30 PM", "05:30 PM", 
+            "07:00 PM", "08:00 PM"
+        ];
+
+        // Memuatkan Slot Waktu ke UI
+        const timeSlotsContainer = document.getElementById('time-slots-container');
+        const selectedTimeInput = document.getElementById('selected-time');
+
+        function generateTimeSlots() {
+            timeSlotsContainer.innerHTML = '';
+            availableSlots.forEach(slot => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = "time-slot-btn py-2.5 border border-stone-800 text-stone-300 text-xs font-semibold rounded hover:border-gold-500 hover:text-gold-500 transition text-center";
+                btn.textContent = slot;
+                btn.onclick = () => selectTime(btn, slot);
+                timeSlotsContainer.appendChild(btn);
+            });
+        }
+
+        function selectTime(element, value) {
+            // Hilangkan status aktif pada slot lain
+            document.querySelectorAll('.time-slot-btn').forEach(btn => {
+                btn.classList.remove('bg-gold-500', 'text-obsidian-950', 'border-gold-500');
+                btn.classList.add('border-stone-800', 'text-stone-300');
+            });
+            // Aktifkan slot semasa
+            element.classList.remove('border-stone-800', 'text-stone-300');
+            element.classList.add('bg-gold-500', 'text-obsidian-950', 'border-gold-500');
+            selectedTimeInput.value = value;
+        }
+
+        // Jalankan penjanaan slot sebaik dimuat naik
+        generateTimeSlots();
+
+        // Kemaskini Ringkasan Tempahan Secara Langsung
+        function updateBookingSummary() {
+            const selectEl = document.getElementById('service-select');
+            const selectedOption = selectEl.options[selectEl.selectedIndex];
+            
+            if (!selectedOption || selectEl.value === "") return;
+
+            const originalPrice = parseFloat(selectEl.value);
+            const serviceName = selectedOption.getAttribute('data-name');
+            
+            // Pengiraan Diskaun 15%
+            const discount = originalPrice * 0.15;
+            const totalPrice = originalPrice - discount;
+
+            // Kemaskini Paparan UI
+            document.getElementById('summary-service-name').textContent = serviceName;
+            document.getElementById('summary-original-price').textContent = `RM${originalPrice.toFixed(2)}`;
+            document.getElementById('summary-discount').textContent = `-RM${discount.toFixed(2)}`;
+            document.getElementById('summary-total-price').textContent = `RM${totalPrice.toFixed(2)}`;
+        }
+
+        // Pengendali Borang Tempahan (Booking Submission)
+        function handleBooking(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const serviceName = document.getElementById('summary-service-name').textContent;
+            const barber = document.getElementById('barber-select').value;
+            const date = document.getElementById('date-select').value;
+            const time = selectedTimeInput.value;
+            const finalPrice = document.getElementById('summary-total-price').textContent;
+
+            // Validasi Slot Masa Terpilih
+            if (!time) {
+                showToast("Sila pilih slot masa temu janji anda terlebih dahulu.", "warning");
+                return;
+            }
+
+            // Simulasi Hantaran Ke Backend API
+            // Kemaskini Butiran Modal Pengesahan
+            document.getElementById('modal-client-name').textContent = name;
+            document.getElementById('modal-barber').textContent = barber;
+            document.getElementById('modal-date').textContent = formatDate(date);
+            document.getElementById('modal-time').textContent = time;
+            document.getElementById('modal-price').textContent = finalPrice;
+
+            // Buka Modal Berjaya
+            document.getElementById('success-modal').classList.remove('hidden');
+        }
+
+        // Format Tarikh Ke Bahasa Melayu Klasik
+        function formatDate(dateStr) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateStr).toLocaleDateString('ms-MY', options);
+        }
+
+        function closeModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+            // Reset Borang
+            document.getElementById('booking-form').reset();
+            document.getElementById('summary-service-name').textContent = 'Sila pilih perkhidmatan...';
+            document.getElementById('summary-original-price').textContent = 'RM0.00';
+            document.getElementById('summary-discount').textContent = '-RM0.00';
+            document.getElementById('summary-total-price').textContent = 'RM0.00';
+            selectedTimeInput.value = '';
+            generateTimeSlots(); // Semula slot
+        }
+
+        // Pemuatan Pakej & Penapisan (Filtering) Perkhidmatan
+        function filterServices(category) {
+            const cards = document.querySelectorAll('.service-card');
+            const tabs = document.querySelectorAll('.service-tab-btn');
+
+            // Kemaskini Gaya Tab Aktif
+            tabs.forEach(tab => {
+                if (tab.getAttribute('onclick').includes(`'${category}'`)) {
+                    tab.className = "service-tab-btn px-6 py-2 rounded-full border border-gold-500 bg-gold-500 text-obsidian-950 font-semibold text-sm transition";
+                } else {
+                    tab.className = "service-tab-btn px-6 py-2 rounded-full border border-stone-800 hover:border-gold-500 text-stone-300 hover:text-gold-500 font-semibold text-sm transition";
+                }
+            });
+
+            // Tapis kad
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                    card.classList.add('flex');
+                } else {
+                    card.classList.remove('flex');
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Sistem Interaksi Soalan Lazim (FAQ Accordion)
+        function toggleFaq(id) {
+            const answer = document.getElementById(`faq-answer-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+
+            if (answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                icon.classList.remove('fa-plus');
+                icon.classList.add('fa-minus');
+            } else {
+                answer.classList.add('hidden');
+                icon.classList.remove('fa-minus');
+                icon.classList.add('fa-plus');
+            }
+        }
+
+        // Mobile Menu Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Tutup Mobile Menu Apabila Pautan Di-Klik
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // Kawalan Header Semasa Skrol (Kesan Bayang)
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-lg', 'bg-obsidian-950/95');
+            } else {
+                header.classList.remove('shadow-lg', 'bg-obsidian-950/90');
+            }
+        });
+
+        // Pengendali Langganan Buletin VIP
+        function handleNewsletter(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            showToast(`Pendaftaran berjaya! Kod VIP eksklusif dihantar ke ${emailInput.value}`, "success");
+            emailInput.value = '';
+        }
+
+        // Toast Notification Helper
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const bgClass = type === 'success' ? 'bg-emerald-950 border-emerald-500' : 
+                            type === 'warning' ? 'bg-amber-950 border-amber-500' : 'bg-stone-900 border-gold-500';
+            const textClass = type === 'success' ? 'text-emerald-300' :
+                              type === 'warning' ? 'text-amber-300' : 'text-stone-300';
+            const iconClass = type === 'success' ? 'fa-circle-check text-emerald-500' : 
+                              type === 'warning' ? 'fa-triangle-exclamation text-amber-500' : 'fa-circle-info text-gold-500';
+
+            toast.className = `${bgClass} border-l-4 p-4 rounded-md shadow-lg flex items-start gap-3 transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-auto`;
+            toast.innerHTML = `
+                <i class="fa-solid ${iconClass} mt-0.5"></i>
+                <div class="flex-1 text-xs sm:text-sm font-medium ${textClass}">${message}</div>
+            `;
+
+            container.appendChild(toast);
+
+            // Animate In
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            // Hide & Remove after 4 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        /* ---------------------------------------------------- */
+        /* CHATBOX LOGIC - BELLA PERSONA (STYLE ADVISOR MULA DI SINI) */
+        /* ---------------------------------------------------- */
+        
+        const chatboxWindow = document.getElementById('chatbox-window');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatQuickReplies = document.getElementById('chat-quick-replies');
+        const chatInput = document.getElementById('chat-input');
+        
+        let hasOpenedChatBefore = false;
+
+        function toggleChat() {
+            if (chatboxWindow.classList.contains('hidden')) {
+                chatboxWindow.classList.remove('hidden');
+                if (!hasOpenedChatBefore) {
+                    initBellaGreeting();
+                    hasOpenedChatBefore = true;
+                }
+            } else {
+                chatboxWindow.classList.add('hidden');
+            }
+        }
+
+        // Mulakan Sapaan Ceria Bella
+        function initBellaGreeting() {
+            appendBellaMessage("Hai abang hensem! Saya Bella, Style Advisor peribadi abang hari ni di AuraGroom! 😍✨ Teruja sangat nak bantu abang pilih stail rambut paling mantap dan sesuai dengan bentuk muka sebelum abang potong nanti!");
+            setTimeout(() => {
+                appendBellaMessage("Jom bagitahu Bella bentuk muka abang atau jenis gaya yang abang suka? 💇‍♂️👇");
+                showQuickReplies([
+                    { text: "Bentuk Muka Bulat 🟡", action: () => selectOption("bulat") },
+                    { text: "Bentuk Muka Petak 🔲", action: () => selectOption("petak") },
+                    { text: "Bentuk Muka Oval 🥚", action: () => selectOption("oval") },
+                    { text: "Rambut Pendek & Kemas ✂️", action: () => selectOption("pendek") },
+                    { text: "Nak Pakej Terbaik! 👑", action: () => selectOption("pakej") }
+                ]);
+            }, 1000);
+        }
+
+        // Masukkan Mesej Bella ke UI
+        function appendBellaMessage(text) {
+            const wrapper = document.createElement('div');
+            wrapper.className = "flex items-start gap-2.5 max-w-[85%]";
+            wrapper.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-sm flex-shrink-0">
+                    👩‍🦰
+                </div>
+                <div class="bg-stone-900 border border-stone-800 text-stone-200 text-xs sm:text-sm p-3 rounded-lg rounded-tl-none leading-relaxed shadow-md">
+                    ${text}
+                </div>
+            `;
+            chatMessages.appendChild(wrapper);
+            scrollToBottom();
+        }
+
+        // Masukkan Mesej Pelanggan ke UI
+        function appendUserMessage(text) {
+            const wrapper = document.createElement('div');
+            wrapper.className = "flex items-end gap-2.5 max-w-[85%] ml-auto justify-end";
+            wrapper.innerHTML = `
+                <div class="bg-gold-500 text-obsidian-950 text-xs sm:text-sm p-3 rounded-lg rounded-tr-none font-medium leading-relaxed shadow-md">
+                    ${text}
+                </div>
+            `;
+            chatMessages.appendChild(wrapper);
+            scrollToBottom();
+        }
+
+        // Paparkan Butang Balas Pantas (Quick Replies)
+        function showQuickReplies(options) {
+            chatQuickReplies.innerHTML = '';
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = "bg-stone-950 border border-stone-800 text-gold-400 hover:border-gold-500 hover:text-gold-300 text-xs py-1.5 px-3 rounded-full transition-all duration-300 transform active:scale-95";
+                btn.textContent = opt.text;
+                btn.onclick = () => {
+                    appendUserMessage(opt.text);
+                    chatQuickReplies.innerHTML = ''; // Kosongkan selepas klik
+                    setTimeout(opt.action, 800);
+                };
+                chatQuickReplies.appendChild(btn);
+            });
+        }
+
+        // Skrol ke bahagian bawah chatbox
+        function scrollToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Logik Maklum Balas Pilihan
+        function selectOption(key) {
+            if (key === 'bulat') {
+                appendBellaMessage("Ooo... muka bulat ya? 🟡 Sesuai sangat kalau buat gaya rambut yang ada 'volume' di atas macam **Pompadour** atau **High Fade with Quiff**! Ini akan buat muka abang nampak lebih tirus, tinggi, dan super macho!");
+                setTimeout(() => {
+                    appendBellaMessage("Bella rekomen abang pilih perkhidmatan **Guntingan Klasik** atau terus ambil **Aura Signature** untuk dandan yang menyeluruh! Nak terus tempah? 😉");
+                    showBookingDirectOption();
+                }, 1500);
+            } 
+            else if (key === 'petak') {
+                appendBellaMessage("Wah, bertuah abang! Bentuk muka petak (square) 🔲 ada garisan rahang yang sangat tegas. Stail yang paling padu untuk abang ialah **Classic Side Part** atau **Textured Crop** dengan fade nipis di tepi!");
+                setTimeout(() => {
+                    appendBellaMessage("Gaya ni akan menyerlahkan karisma maskulin abang! Bella cadangkan ambil **Guntingan Klasik** kami nanti tau. Nak Bella tolong tunjuk bahagian booking? 🚀");
+                    showBookingDirectOption();
+                }, 1500);
+            }
+            else if (key === 'oval') {
+                appendBellaMessage("Muka oval ni memang idaman semua orang! 🥚 Bentuk muka abang sangat fleksibel, sesuai buat apa-apa gaya pun! Sama ada **Modern Undercut** atau **Slicked Back**, abang pasti nampak bergaya habis!");
+                setTimeout(() => {
+                    appendBellaMessage("Untuk impak maksima, Bella syorkan abang ambil **Pakej Aura Signature** untuk rawatan rambut & cucian premium. Jom set slot hari ni? 🥰");
+                    showBookingDirectOption();
+                }, 1500);
+            }
+            else if (key === 'pendek') {
+                appendBellaMessage("Suka gaya ringkas, segak dan tak perlu banyak rapi? ✂️ Bella syorkan gaya **French Crop** yang tengah 'trending' atau **Buzz Cut dengan Mid Fade**. Sangat sporty dan mesra cuaca panas!");
+                setTimeout(() => {
+                    appendBellaMessage("Barber kami Joe & Ryan memang pakar sangat dengan gaya moden fade ni. Jom pilih **Guntingan Klasik** di borang tempahan! 👇");
+                    showBookingDirectOption();
+                }, 1500);
+            }
+            else if (key === 'pakej') {
+                appendBellaMessage("Yay! Kalau nak hasil maksima yang buat kawan-kawan tegur abang makin hensem, abang wajib ambil **Pakej Aura Signature (Kombinasi Emas)** kami! 👑");
+                setTimeout(() => {
+                    appendBellaMessage("Abang akan dapat Guntingan Rambut, Cukuran Janggut Diraja, Balutan Tuala Panas Aroma Terapi yang wangi, serta urutan kepala melegakan stres. Memang rasa macam raja! Jom tempah sekarang sebelum slot penuh! 😍");
+                    showBookingDirectOption();
+                }, 1500);
+            }
+        }
+
+        // Tunjukkan opsyen pautan terus ke borang tempahan
+        function showBookingDirectOption() {
+            showQuickReplies([
+                { text: "Jom Tempah Sekarang! 📅", action: () => {
+                    appendBellaMessage("Yay, pilihan bijak! 🥰 Bella dah tumpukan skrin abang ke bahagian borang tempahan di bawah ya. Sila pilih perkhidmatan dan isi nama abang!");
+                    window.location.hash = "tempah";
+                    // Fokuskan ke pilihan perkhidmatan
+                    document.getElementById('service-select').focus();
+                }},
+                { text: "Tanya Stail Lain 🎨", action: () => {
+                    appendBellaMessage("Boleh abang! Bagitahu Bella abang berminat dengan stail yang bagaimana lagi?");
+                    initBellaGreeting();
+                }}
+            ]);
+        }
+
+        // Menghantar mesej manual dari Input Teks
+        function sendChatMessage(event) {
+            event.preventDefault();
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            appendUserMessage(text);
+            chatInput.value = '';
+
+            // Simulasi jawapan bijak & ceria Bella berasaskan kata kunci
+            setTimeout(() => {
+                const lowerText = text.toLowerCase();
+                
+                if (lowerText.includes('bulat') || lowerText.includes('round')) {
+                    selectOption('bulat');
+                } else if (lowerText.includes('petak') || lowerText.includes('rahang')) {
+                    selectOption('petak');
+                } else if (lowerText.includes('oval') || lowerText.includes('bujang')) {
+                    selectOption('oval');
+                } else if (lowerText.includes('pendek') || lowerText.includes('kemas') || lowerText.includes('fade')) {
+                    selectOption('pendek');
+                } else if (lowerText.includes('pakej') || lowerText.includes('terbaik') || lowerText.includes('signature')) {
+                    selectOption('pakej');
+                } else if (lowerText.includes('harga') || lowerText.includes('bayar') || lowerText.includes('murah')) {
+                    appendBellaMessage("Mengenai harga, abang jangan risau! Servis gunting kami bermula serendah **RM25 - RM35** sahaja, sangat berbaloi dengan hasil bertaraf premium! Plus abang dapat **diskaun 15%** sebagai ahli baru tau! 🤑");
+                    showBookingDirectOption();
+                } else if (lowerText.includes('lokasi') || lowerText.includes('mana') || lowerText.includes('alamat')) {
+                    appendBellaMessage("AuraGroom terletak di lokasi strategik tau bang! Alamat kami di **No. 15-G, Jalan Telawi 3, Bangsar Baru, Kuala Lumpur**. Ada parking yang mudah di hadapan kedai! 🚗");
+                    showBookingDirectOption();
+                } else {
+                    appendBellaMessage("Hehe, Bella suka semangat abang! Cuba abang bagitahu bentuk muka abang macam mana? Bulat, petak, oval, atau abang nak Bella terus pilihkan pakej rambut terhangat untuk abang? 🔥");
+                    showQuickReplies([
+                        { text: "Bentuk Muka Bulat 🟡", action: () => selectOption("bulat") },
+                        { text: "Bentuk Muka Petak 🔲", action: () => selectOption("petak") },
+                        { text: "Bentuk Muka Oval 🥚", action: () => selectOption("oval") },
+                        { text: "Rambut Pendek & Kemas ✂️", action: () => selectOption("pendek") },
+                        { text: "Nak Pakej Terbaik! 👑", action: () => selectOption("pakej") }
+                    ]);
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
+
+```
